@@ -1,0 +1,16 @@
+/target
+*.class
+*.jar
+config.properties
+.env
+api_keys.txt
+*.properties
+/reports
+/screenshots
+/logs
+.idea/
+*.iml
+*.log
+allure-results/
+extent-reports/
+.DS_Store

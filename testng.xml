@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Banking FinTech Test Suite" parallel="methods" thread-count="2" verbose="1">
+
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <test name="Smoke Tests - UI">
+        <groups><run><include name="smoke"/></run></groups>
+        <classes>
+            <class name="com.banking.tests.ui.LoginTest"/>
+            <class name="com.banking.tests.ui.DashboardTest"/>
+            <class name="com.banking.tests.ui.TransferTest"/>
+            <class name="com.banking.tests.ui.AccountStatementTest"/>
+            <class name="com.banking.tests.ui.BillPaymentTest"/>
+        </classes>
+    </test>
+
+    <test name="Regression Tests - UI">
+        <groups><run><include name="regression"/></run></groups>
+        <classes>
+            <class name="com.banking.tests.ui.LoginTest"/>
+            <class name="com.banking.tests.ui.DashboardTest"/>
+            <class name="com.banking.tests.ui.TransferTest"/>
+            <class name="com.banking.tests.ui.AccountStatementTest"/>
+            <class name="com.banking.tests.ui.BillPaymentTest"/>
+        </classes>
+    </test>
+
+    <test name="API Tests" preserve-order="true">
+        <groups><run>
+            <include name="api"/>
+            <include name="smoke"/>
+        </run></groups>
+        <classes>
+            <class name="com.banking.tests.api.AuthApiTest"/>
+            <class name="com.banking.tests.api.BookingApiTest"/>
+        </classes>
+    </test>
+
+    <test name="End to End Tests">
+        <groups><run><include name="e2e"/></run></groups>
+        <classes>
+            <class name="com.banking.tests.api.EndToEndTest"/>
+        </classes>
+    </test>
+
+</suite>
